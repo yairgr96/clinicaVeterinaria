@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCan - Cuidado y Estética Canina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div id="public-view">
+        <header>
+            <div class="logo">
+                <i class="fas fa-paw"></i> VetCan
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#agendar">Agendar Cita</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <button id="btn-show-login" class="btn btn-outline"><i class="fas fa-user-shield"></i> Acceso Admin</button>
+        </header>
+
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Cuidamos a tu mejor amigo como si fuera nuestro</h1>
+                <p>Servicios integrales de salud y belleza para tu mascota.</p>
+                <a href="#agendar" class="btn btn-primary">Agendar ahora</a>
+            </div>
+        </section>
+
+        <section id="servicios" class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-stethoscope fa-3x icon-green"></i>
+                    <h3>Consulta Veterinaria</h3>
+                    <p>Chequeos generales, control de vacunas, desparasitación y atención de emergencias menores.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bath fa-3x icon-green"></i>
+                    <h3>Estética Canina</h3>
+                    <p>Baño relajante, corte de pelo según la raza, corte de uñas y limpieza de oídos.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-syringe fa-3x icon-green"></i>
+                    <h3>Cirugías</h3>
+                    <p>Procedimientos quirúrgicos seguros con equipos modernos y monitoreo constante.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-tooth fa-3x icon-green"></i>
+                    <h3>Odontología</h3>
+                    <p>Limpieza dental profunda, extracciones y prevención de enfermedades periodontales.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="bg-light container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="nosotros-content">
+                <p>En <strong>VetCan</strong> somos un equipo de profesionales apasionados por el bienestar animal. Con
+                    más de 10 años de experiencia, ofrecemos una atención cálida, ética y de la más alta calidad para
+                    garantizar que tu mascota tenga una vida larga, sana y feliz. Nuestros valores son la empatía, el
+                    respeto y la excelencia médica.</p>
+            </div>
+        </section>
+
+        <section id="agendar" class="container">
+            <h2 class="section-title">Agendar una Cita</h2>
+            <form id="form-cita" class="form-card">
+                <div class="form-group">
+                    <label>Nombre completo del dueño *</label>
+                    <input type="text" id="nombreDueño" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Teléfono (WhatsApp) *</label>
+                        <input type="tel" id="telefono" required placeholder="+52 55 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico *</label>
+                        <input type="email" id="email" required placeholder="juan@correo.com">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Nombre de la mascota *</label>
+                        <input type="text" id="mascota" required placeholder="Ej. Max">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de servicio *</label>
+                        <select id="servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="consulta">Consulta Veterinaria</option>
+                            <option value="estetica">Estética Canina</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Fecha deseada *</label>
+                        <input type="date" id="fecha" required disabled title="Selecciona primero el servicio">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora deseada *</label>
+                        <select id="hora" required disabled>
+                            <option value="">Elige fecha y servicio primero</option>
+                        </select>
+                        <div id="feedback-hora" style="margin-top: 5px; font-size: 0.85rem; font-weight: bold;"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Contexto / Motivo de la cita *</label>
+                    <textarea id="contexto" rows="4" required placeholder="Describe brevemente el motivo..."></textarea>
+                </div>
+
+                <div class="msg"
+                    style="background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; text-align: left; font-size: 0.9rem; margin-bottom: 15px;">
+                    <strong>⏰ IMPORTANTE:</strong> Debes llegar 15 minutos antes de tu cita. Si no llegas a la hora
+                    indicada, podrías perder tu lugar y será necesario reagendar.
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="btn-submit" disabled>Confirmar Cita</button>
+                <div id="cita-mensaje" class="msg hidden"></div>
+            </form>
+        </section>
+
+        <footer id="contacto">
+            <div class="container footer-content">
+                <div>
+                    <h3>VetCan</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Las Patitas 123, Ciudad Peluda</p>
+                    <p><i class="fas fa-phone"></i> +52 55 9876 5432</p>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp fa-2x"></i></a>
+                </div>
+            </div>
+            <div class="copy text-center">
+                <p>&copy; 2024 VetCan. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="modal-login" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2>Acceso Administradores</h2>
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="login-user" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-pass" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                <div class="text-center" style="margin-top:15px;">
+                    <a href="#" id="link-forgot-pass">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-view" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-paw"></i> VetCan Admin</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" id="menu-dashboard" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" id="menu-citas"><i class="fas fa-calendar-alt"></i> Citas</a></li>
+                <li><a href="#" id="menu-config"><i class="fas fa-cog"></i> Configuración</a></li>
+                <li><a href="#" id="btn-logout" style="color: #ff6b6b;"><i class="fas fa-sign-out-alt"></i> Cerrar
+                        Sesión</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-main">
+            <section id="panel-dashboard" class="admin-section">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Citas Hoy</h3>
+                        <p id="stat-hoy" class="stat-num">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Citas Pendientes</h3>
+                        <p id="stat-pendientes" class="stat-num">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Citas Completadas</h3>
+                        <p id="stat-completadas" class="stat-num">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Citas por día (Próximos 5 días)</h3>
+                    <div class="bar-chart" id="bar-chart">
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-citas" class="admin-section hidden">
+                <h2>Gestión de Citas</h2>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="buscar-mascota" placeholder="🔍 Buscar por nombre de mascota..."
+                        onkeyup="loadCitas()"
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>Dueño / Mascota</th>
+                                <th>Servicio</th>
+                                <th>Contexto</th>
+                                <th>Contacto</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-citas-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="panel-config" class="admin-section hidden">
+                <h2>Configuración</h2>
+                <div class="form-card" style="margin: 0; max-width: 600px;">
+                    <h3>Cambiar Contraseña</h3>
+                    <form id="form-change-pass">
+                        <div class="form-group">
+                            <label>Nueva Contraseña</label>
+                            <input type="password" id="new-pass" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+                    </form>
+                    <hr style="margin: 20px 0;">
+                    <h3>Mensajes Predeterminados (Simulación)</h3>
+                    <form id="form-config-msg">
+                        <div class="form-group">
+                            <label>Mensaje de WhatsApp</label>
+                            <textarea id="config-wa" rows="2" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensaje de Correo</label>
+                            <textarea id="config-email" rows="2" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar Mensajes</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
